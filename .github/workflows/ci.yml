@@ -66,9 +66,11 @@ jobs:
       - name: Build
         run: bun run build
 
-      - parallel:
-          - name: Run tests on Bun
-            run: bun run test:bun
+      - name: Lint
+        run: bun lint
 
-          - name: Lint
-            run: bun lint
+      - name: Check formatting
+        run: bun format --check
+
+      - name: Run tests on Bun
+        run: bun run test:bun

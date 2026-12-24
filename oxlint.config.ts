@@ -1,3 +1,3 @@
-import { config } from "@gameroman/config/oxlint/ts";
+import { config } from "@gameroman/config/oxlint";
 
 export default config;

@@ -19,7 +19,7 @@ function log(args, options, spawnImpl) {
   return fwd(
     spawnImpl("git", ["log"].concat(args), options),
     (code, stderr) => {
-      return new Error("git log failed:\n\n" + stderr);
+      return new Error(`git log failed:\n\n${stderr}`);
     },
   ).stdout;
 }
