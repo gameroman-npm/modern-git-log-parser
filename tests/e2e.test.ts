@@ -6,8 +6,12 @@ import { join } from "node:path";
 import { describe, it, before, after } from "node:test";
 
 import { parse } from "modern-git-log-parser";
+import type { CommitRecord } from "modern-git-log-parser";
 
-function gitEnv(emptyConfigPath, extraEnv = {}) {
+function gitEnv(
+  emptyConfigPath: string,
+  extraEnv: NodeJS.ProcessEnv = {},
+): NodeJS.ProcessEnv {
   return {
     ...process.env,
     GIT_CONFIG_NOSYSTEM: "1",
@@ -20,7 +24,12 @@ function gitEnv(emptyConfigPath, extraEnv = {}) {
   };
 }
 
-function git(cwd, emptyConfigPath, args, extraEnv = {}) {
+function git(
+  cwd: string,
+  emptyConfigPath: string,
+  args: string[],
+  extraEnv: NodeJS.ProcessEnv = {},
+): string {
   const finalArgs =
     args[0] === "commit" && !args.includes("--no-gpg-sign")
       ? ["commit", "--no-gpg-sign", ...args.slice(1)]
@@ -37,15 +46,17 @@ function git(cwd, emptyConfigPath, args, extraEnv = {}) {
   });
 }
 
-async function collect(stream) {
-  const out = [];
+async function collect(
+  stream: AsyncIterable<CommitRecord>,
+): Promise<CommitRecord[]> {
+  const out: CommitRecord[] = [];
   for await (const item of stream) out.push(item);
   return out;
 }
 
 describe("git-log-parser e2e (temp repo)", () => {
-  let repoDir;
-  let emptyConfigPath;
+  let repoDir: string;
+  let emptyConfigPath: string;
 
   before(() => {
     repoDir = mkdtempSync(join(tmpdir(), "git-log-parser-e2e-"));
@@ -87,13 +98,13 @@ describe("git-log-parser e2e (temp repo)", () => {
     );
 
     assert.equal(commits.length, 2);
-    assert.equal(commits[0].subject, "Update note");
-    assert.ok(commits[0].body?.includes("==END=="));
+    assert.equal(commits[0]?.subject, "Update note");
+    assert.ok(commits[0].body.includes("==END=="));
     assert.equal(
       commits[0].author.date.toISOString(),
       "2025-01-02T12:30:00.000Z",
     );
-    assert.equal(commits[1].subject, "Initial note");
+    assert.equal(commits[1]?.subject, "Initial note");
     assert.equal(
       commits[1].author.date.toISOString(),
       "2025-01-01T00:00:00.000Z",

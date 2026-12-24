@@ -1,3 +1,7 @@
-import { config } from "@gameroman/config/oxlint";
+import { defineConfig } from "@gameroman/config/oxlint/ts";
 
-export default config;
+export default defineConfig({
+  overrides: [
+    { files: ["**/tests/**"], rules: { "no-floating-promises": "off" } },
+  ],
+});
