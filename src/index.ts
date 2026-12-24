@@ -1,11 +1,19 @@
-import * as fieldsModule from "./fields.js";
-import { parseStream } from "./parse.js";
+import type { SpawnOptionsWithoutStdio } from "node:child_process";
 
-const fields = fieldsModule.config;
+import * as fieldsModule from "./fields";
+import type { GitLogFields } from "./fields";
+import { parseStream } from "./parse";
+import type { CommitStream, GitLogConfig } from "./parse";
 
-export function parse(config, options) {
+export type { CommitRecord } from "./record";
+
+const fields: GitLogFields = fieldsModule.config;
+
+export function parse(
+  config: GitLogConfig = {},
+  options?: SpawnOptionsWithoutStdio,
+): CommitStream {
   return parseStream(config, options);
 }
 
 export { fields };
-export default { parse, fields };
